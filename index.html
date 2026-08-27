@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎀 Angela Hope's 18th Birthday Adventure 🎀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink-50: #FFF0F5;
+            --pink-100: #FFE4EC;
+            --pink-200: #FFD1E3;
+            --pink-300: #FFB6C1;
+            --pink-400: #FF8FAB;
+            --pink-500: #FF69B4;
+            --pink-600: #FF3E9A;
+            --pink-700: #E91E8C;
+            --pink-800: #C71585;
+            --pink-900: #9B1068;
+            --gold: #FFD700;
+            --gold-light: #FFEAA7;
+            --shadow-pink: rgba(255, 105, 180, 0.3);
+            --shadow-strong: rgba(255, 105, 180, 0.5);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --text-dark: #4A2040;
+            --text-medium: #6B3A5A;
+            --text-light: #8B5A7A;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 25%, #FFD1E3 50%, #FFE4EC 75%, #FFF0F5 100%);
+            min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+            display: flex; justify-content: center; align-items: center;
+            -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+        }
+        .bg-hearts, .bg-sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .bg-heart { position: absolute; font-size: 20px; animation: floatUp linear infinite; opacity: 0.45; }
+        .bg-sparkle { position: absolute; font-size: 12px; animation: twinkleSparkle linear infinite; opacity: 0.6; }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(1); opacity: 0; }
+            10% { opacity: 0.5; }
+            50% { opacity: 0.4; transform: translateY(50vh) rotate(180deg) scale(1.2); }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(0.9); opacity: 0; }
+        }
+        @keyframes twinkleSparkle {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.7; transform: translateY(80vh) scale(1.2); }
+            80% { opacity: 0.5; transform: translateY(20vh) scale(0.8); }
+            100% { transform: translateY(-10vh) scale(0.3); opacity: 0; }
+        }
+        .main-container { position: relative; z-index: 10; width: 100%; max-width: 600px; padding: 16px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; min-height: 100dvh; }
+        #landing-screen { text-align: center; animation: fadeInUp 1s ease-out; width: 100%; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 30px var(--shadow-pink), 0 0 60px rgba(255,105,180,0.15); } 50% { box-shadow: 0 0 50px var(--shadow-strong), 0 0 80px rgba(255,105,180,0.25); } }
+        .landing-badge { font-size: 3.5rem; display: block; margin-bottom: 8px; animation: bounceBadge 2s ease-in-out infinite; }
+        @keyframes bounceBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .landing-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 7vw, 3.5rem); color: var(--pink-700); font-weight: 400; margin-bottom: 4px; text-shadow: 2px 2px 8px rgba(255,105,180,0.3); letter-spacing: 1px; }
+        .landing-subtitle { font-size: clamp(0.9rem, 3vw, 1.1rem); color: var(--text-medium); font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .landing-name { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem, 9vw, 4.2rem); color: var(--pink-800); font-weight: 700; margin-bottom: 6px; text-shadow: 3px 3px 12px rgba(255,62,154,0.35); letter-spacing: 2px; }
+        .landing-age { font-size: clamp(1rem, 3.5vw, 1.3rem); color: var(--gold); font-weight: 600; letter-spacing: 2px; margin-bottom: 20px; text-shadow: 1px 1px 4px rgba(255,215,0,0.4); }
+        .btn { display: inline-block; padding: 16px 36px; border: none; border-radius: 50px; font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 1px; cursor: pointer; transition: var(--transition-bounce); position: relative; overflow: hidden; }
+        .btn-start { background: linear-gradient(135deg, var(--pink-500), var(--pink-700)); color: #fff; font-size: 1.15rem; padding: 18px 44px; box-shadow: 0 8px 25px var(--shadow-pink); animation: pulseGlow 2.5s ease-in-out infinite; }
+        .btn-start:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 35px var(--shadow-strong); }
+        .btn-start:active { transform: translateY(-1px) scale(0.98); }
+        .btn-next { background: linear-gradient(135deg, var(--pink-400), var(--pink-600)); color: #fff; padding: 14px 32px; font-size: 1rem; box-shadow: 0 4px 18px var(--shadow-pink); margin-top: 8px; }
+        .btn-next:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 25px var(--shadow-strong); }
+        .btn-next:active { transform: scale(0.97); }
+        .btn-replay { background: linear-gradient(135deg, var(--pink-500), var(--pink-700)); color: #fff; padding: 16px 36px; font-size: 1.05rem; box-shadow: 0 6px 22px var(--shadow-pink); }
+        .btn-replay:hover { transform: translateY(-3px) scale(1.05); }
+        .progress-container { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; width: 100%; }
+        .progress-bar-outer { flex: 1; height: 10px; background: rgba(255,255,255,0.5); border-radius: 20px; overflow: hidden; box-shadow: inset 0 1px 4px rgba(0,0,0,0.05); }
+        .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--pink-300), var(--pink-600)); border-radius: 20px; transition: width 0.6s cubic-bezier(0.25,0.46,0.45,0.94); width: 0%; position: relative; }
+        .progress-label { font-size: 0.75rem; color: var(--text-medium); font-weight: 600; white-space: nowrap; letter-spacing: 1px; }
+        .level-card { background: var(--card-bg); border-radius: 24px; padding: 28px 24px; box-shadow: 0 10px 40px var(--shadow-pink), 0 2px 10px rgba(0,0,0,0.04); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-align: center; transition: var(--transition-smooth); border: 2px solid rgba(255,255,255,0.5); width: 100%; position: relative; overflow: hidden; }
+        .level-number { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; margin-bottom: 6px; }
+        .level-title { font-family: 'Dancing Script', cursive; font-size: clamp(1.5rem, 5vw, 2rem); color: var(--pink-700); font-weight: 700; margin-bottom: 14px; letter-spacing: 0.5px; }
+        .level-hint { font-size: 0.85rem; color: var(--text-light); margin-bottom: 16px; font-style: italic; font-weight: 300; letter-spacing: 0.5px; }
+        .interactive-area { min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px 8px; position: relative; z-index: 1; }
+        .interactive-emoji { font-size: 4rem; cursor: pointer; transition: var(--transition-bounce); animation: gentleFloat 3s ease-in-out infinite; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); -webkit-tap-highlight-color: transparent; }
+        .interactive-emoji:active { transform: scale(0.85); }
+        @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .click-counter { font-size: 0.85rem; color: var(--text-medium); font-weight: 500; letter-spacing: 0.5px; }
+        .emoji-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 280px; }
+        .grid-emoji { font-size: 2.2rem; cursor: pointer; transition: var(--transition-bounce); background: rgba(255,228,236,0.7); border-radius: 14px; padding: 12px 4px; border: 2px solid transparent; -webkit-tap-highlight-color: transparent; }
+        .grid-emoji:hover { transform: scale(1.1); background: rgba(255,182,213,0.8); }
+        .grid-emoji:active { transform: scale(0.9); }
+        .message-area { display: none; margin-top: 14px; padding: 18px 16px; background: linear-gradient(135deg, rgba(255,240,245,0.95), rgba(255,228,236,0.95)); border-radius: 16px; border: 1.5px solid var(--pink-200); animation: fadeIn 0.7s ease-out; text-align: left; }
+        .message-area.visible { display: block; }
+        .message-text { font-size: 0.88rem; line-height: 1.7; color: var(--text-dark); font-weight: 400; letter-spacing: 0.3px; }
+        .gift-reveal { display: none; margin-top: 14px; animation: fadeIn 0.8s ease-out; }
+        .gift-reveal.visible { display: block; }
+        .gift-box { font-size: 3.5rem; display: inline-block; animation: shakeGift 1s ease-in-out infinite; }
+        @keyframes shakeGift { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(5deg); } }
+        .gift-name { display: inline-block; margin-top: 8px; font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: var(--pink-700); font-weight: 700; padding: 10px 22px; background: rgba(255,255,255,0.9); border-radius: 30px; border: 2px dashed var(--pink-400); box-shadow: 0 4px 16px var(--shadow-pink); letter-spacing: 0.5px; }
+        .gift-image { max-width: 100%; max-height: 250px; border-radius: 16px; margin: 10px auto; box-shadow: 0 6px 24px var(--shadow-pink); border: 3px solid var(--pink-200); object-fit: cover; display: block; }
+        .gift-video { width: 100%; max-width: 320px; height: 200px; border-radius: 16px; margin: 10px auto; border: 3px solid var(--pink-200); box-shadow: 0 6px 24px var(--shadow-pink); background: #000; object-fit: cover; display: block; }
+        .gift-audio { width: 100%; max-width: 320px; margin: 10px auto; display: block; border-radius: 40px; box-shadow: 0 6px 24px var(--shadow-pink); }
+        .gift-fallback-link { display: inline-block; margin-top: 8px; padding: 8px 16px; background: var(--pink-100); border-radius: 30px; color: var(--pink-700); text-decoration: none; font-weight: 600; font-size: 0.85rem; transition: var(--transition-bounce); border: 2px solid var(--pink-300); }
+        .gift-fallback-link:hover { background: var(--pink-200); transform: scale(1.05); }
+        .next-btn-container { display: none; margin-top: 16px; animation: fadeIn 0.6s ease-out; }
+        .next-btn-container.visible { display: block; }
+        #final-screen { text-align: center; width: 100%; animation: fadeInUp 1s ease-out; }
+        .final-badge { font-size: 4.5rem; display: block; margin-bottom: 10px; animation: bounceBadge 1.5s ease-in-out infinite; }
+        .final-happy { font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 9vw, 4.2rem); color: var(--pink-700); font-weight: 400; line-height: 1.2; text-shadow: 3px 3px 16px rgba(255,62,154,0.4); margin-bottom: 4px; letter-spacing: 2px; }
+        .final-birthday { font-size: clamp(1.4rem, 5vw, 2.4rem); color: var(--pink-800); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; text-shadow: 2px 2px 10px rgba(255,62,154,0.3); margin-bottom: 8px; }
+        .final-name { font-family: 'Dancing Script', cursive; font-size: clamp(2.4rem, 10vw, 4.8rem); color: var(--pink-900); font-weight: 700; text-shadow: 4px 4px 20px rgba(255,62,154,0.5); margin-bottom: 6px; letter-spacing: 3px; }
+        .final-age { font-size: clamp(1.2rem, 4vw, 1.8rem); color: var(--gold); font-weight: 700; letter-spacing: 2px; text-shadow: 2px 2px 8px rgba(255,215,0,0.5); margin-bottom: 16px; }
+        .final-message { font-size: clamp(0.85rem, 2.8vw, 1rem); line-height: 1.8; color: var(--text-dark); max-width: 480px; margin: 0 auto 20px; padding: 18px; background: rgba(255,255,255,0.9); border-radius: 20px; border: 2px solid var(--pink-200); box-shadow: 0 6px 25px var(--shadow-pink); text-align: left; letter-spacing: 0.3px; }
+        .slideshow-container { width: 100%; max-width: 320px; margin: 10px auto; position: relative; overflow: hidden; border-radius: 16px; border: 3px solid var(--pink-200); box-shadow: 0 6px 24px var(--shadow-pink); background: #fff; }
+        .slideshow-image { width: 100%; height: 220px; object-fit: cover; display: block; transition: opacity 1s ease; }
+        .balloons-container { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+        .balloon { position: absolute; bottom: -180px; font-size: clamp(3rem, 10vw, 5rem); animation: balloonRise linear forwards; filter: drop-shadow(0 4px 12px rgba(255,105,180,0.4)); }
+        @keyframes balloonRise { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 5% { opacity: 1; } 50% { transform: translateY(-50vh) rotate(5deg); opacity: 1; } 95% { opacity: 1; } 100% { transform: translateY(-120vh) rotate(-3deg); opacity: 0; } }
+        .compass-container { width: 180px; height: 180px; border-radius: 50%; border: 6px solid var(--pink-400); position: relative; background: radial-gradient(circle, #fff 50%, var(--pink-100) 100%); box-shadow: 0 8px 30px var(--shadow-pink), inset 0 0 20px rgba(255,105,180,0.1); cursor: pointer; margin: 0 auto; -webkit-tap-highlight-color: transparent; }
+        .compass-needle { position: absolute; top: 50%; left: 50%; width: 8px; height: 60%; background: linear-gradient(to top, #ff3e9a, #ff69b4); transform-origin: bottom center; transform: translate(-50%, -100%) rotate(0deg); border-radius: 4px; transition: none; z-index: 2; }
+        .compass-needle::after { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid #ff3e9a; border-radius: 2px; }
+        .compass-north { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: 1.2rem; font-weight: 700; color: var(--pink-700); z-index: 1; letter-spacing: 1px; }
+        .compass-center-dot { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 50%; background: #ff3e9a; z-index: 3; border: 3px solid #fff; }
+        .sun-container { position: relative; width: 100%; max-width: 300px; height: 200px; margin: 0 auto; border-radius: 16px; background: linear-gradient(180deg, #FFE4B5 0%, #FFD1A1 40%, #FFB6C1 40%, #FFB6C1 60%, #FF69B4 60%, #FF69B4 100%); overflow: hidden; cursor: grab; border: 3px solid var(--pink-300); box-shadow: 0 6px 20px var(--shadow-pink); -webkit-tap-highlight-color: transparent; touch-action: none; }
+        .sun-element { position: absolute; font-size: 3rem; left: 50%; transform: translateX(-50%); top: 20px; cursor: grab; z-index: 2; transition: none; touch-action: none; pointer-events: auto; }
+        .sun-element:active { cursor: grabbing; }
+        .horizon-line { position: absolute; bottom: 40%; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.7); z-index: 1; box-shadow: 0 0 12px rgba(255,255,255,0.6); }
+        .moon-element { position: absolute; font-size: 2.8rem; left: 50%; transform: translateX(-50%); top: 15px; z-index: 2; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+        .simon-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 280px; margin: 0 auto; }
+        .simon-btn { aspect-ratio: 1; border-radius: 18px; border: none; cursor: pointer; transition: all 0.2s ease; font-size: 2rem; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .simon-btn.active { transform: scale(0.92); filter: brightness(1.4); box-shadow: 0 0 25px rgba(255,255,255,0.7); }
+        .simon-status { font-size: 0.8rem; color: var(--text-medium); font-weight: 500; letter-spacing: 1px; margin-top: 8px; }
+        .word-scramble-input { padding: 12px 16px; border-radius: 12px; border: 2px solid var(--pink-300); font-size: 1rem; font-family: 'Poppins', sans-serif; text-align: center; letter-spacing: 3px; outline: none; background: #fff; width: 200px; -webkit-tap-highlight-color: transparent; }
+        .word-scramble-input:focus { border-color: var(--pink-500); box-shadow: 0 0 12px var(--shadow-pink); }
+        .scrambled-letters { font-size: 2rem; letter-spacing: 10px; color: var(--pink-700); font-weight: 600; }
+        .watering-container { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+        .flower-emoji { font-size: 4rem; cursor: pointer; transition: var(--transition-bounce); -webkit-tap-highlight-color: transparent; }
+        .flower-emoji:active { transform: scale(0.9); }
+        .water-meter-outer { width: 100%; max-width: 250px; height: 18px; background: rgba(255,255,255,0.6); border-radius: 20px; overflow: hidden; box-shadow: inset 0 1px 4px rgba(0,0,0,0.05); }
+        .water-meter-inner { height: 100%; background: linear-gradient(90deg, #87CEEB, #4FC3F7, #29B6F6); border-radius: 20px; transition: width 0.3s ease; width: 0%; }
+        .timing-container { width: 100%; max-width: 280px; margin: 0 auto; position: relative; }
+        .timing-track { width: 100%; height: 20px; border-radius: 20px; background: rgba(255,255,255,0.6); position: relative; overflow: hidden; box-shadow: inset 0 2px 6px rgba(0,0,0,0.06); }
+        .timing-indicator { position: absolute; top: -6px; width: 12px; height: 32px; border-radius: 6px; background: var(--pink-500); box-shadow: 0 0 12px var(--shadow-pink); transition: left 0.05s linear; z-index: 2; }
+        .timing-perfect { position: absolute; top: -2px; bottom: -2px; width: 28px; background: rgba(255,215,0,0.7); border-radius: 6px; left: 50%; transform: translateX(-50%); z-index: 1; border: 2px solid var(--gold); }
+        .timing-btn { margin-top: 16px; padding: 12px 28px; border-radius: 30px; border: none; background: linear-gradient(135deg, var(--pink-500), var(--pink-700)); color: #fff; font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 16px var(--shadow-pink); transition: var(--transition-bounce); }
+        .timing-btn:hover { transform: scale(1.05); }
+        .timing-btn:active { transform: scale(0.95); }
+        .hidden { display: none !important; }
+        .floating-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: #fff;
+            border-radius: 40px;
+            padding: 6px 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            pointer-events: auto;
+        }
+        .floating-player audio { display: block; width: 220px; height: 34px; }
+        @media (max-width: 480px) {
+            .main-container { padding: 8px; }
+            .level-card { padding: 18px 14px; border-radius: 20px; }
+            .interactive-emoji { font-size: 3.2rem; }
+            .grid-emoji { font-size: 1.6rem; padding: 8px 2px; border-radius: 10px; gap: 6px; }
+            .emoji-grid { gap: 6px; max-width: 240px; }
+            .compass-container { width: 140px; height: 140px; }
+            .sun-container { height: 160px; }
+            .gift-image { max-height: 180px; }
+            .slideshow-image { height: 160px; }
+            .simon-btn { font-size: 1.5rem; border-radius: 12px; }
+            .gift-video { height: 150px; }
+            .floating-player { bottom: 10px; right: 10px; }
+            .floating-player audio { width: 170px; height: 30px; }
+        }
+        @media (min-width: 768px) {
+            .main-container { max-width: 640px; padding: 24px; }
+            .level-card { padding: 36px 32px; border-radius: 28px; }
+            .interactive-emoji { font-size: 5rem; }
+            .grid-emoji { font-size: 2.5rem; padding: 16px 6px; border-radius: 18px; }
+            .compass-container { width: 220px; height: 220px; }
+            .sun-container { height: 240px; max-width: 350px; }
+            .gift-image { max-height: 300px; }
+            .slideshow-image { height: 250px; }
+            .simon-btn { font-size: 2.5rem; border-radius: 20px; }
+            .floating-player audio { width: 260px; height: 36px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+    <div class="bg-sparkles" id="bgSparkles" aria-hidden="true"></div>
+    <div class="balloons-container" id="balloonsContainer" aria-hidden="true"></div>
+
+    <div class="main-container">
+        <!-- Landing Screen -->
+        <div id="landing-screen">
+            <span class="landing-badge">🎀</span>
+            <p class="landing-subtitle">A Special Birthday Adventure</p>
+            <h1 class="landing-title">For My Dearest</h1>
+            <div class="landing-name">Angela Hope</div>
+            <div class="landing-age">✨ Turning 18 ✨</div>
+            <button class="btn btn-start" id="btnStart">🎂 Begin the Adventure 🎂</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" style="display:none;">
+            <div class="progress-container">
+                <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+                <span class="progress-label" id="progressLabel">Level 1/10</span>
+            </div>
+            <div class="level-card" id="levelCard">
+                <div class="level-number" id="levelNumber">Level 1</div>
+                <h2 class="level-title" id="levelTitle"></h2>
+                <p class="level-hint" id="levelHint"></p>
+                <div class="interactive-area" id="interactiveArea"></div>
+                <div class="message-area" id="messageArea"><p class="message-text" id="messageText"></p></div>
+                <div class="gift-reveal" id="giftReveal">
+                    <span class="gift-box">🎁</span>
+                    <div class="gift-name" id="giftName"></div>
+                    <div id="giftContent"></div>
+                </div>
+                <div class="next-btn-container" id="nextBtnContainer">
+                    <button class="btn btn-next" id="btnNext">✨ Continue ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Screen -->
+        <div id="final-screen" style="display:none;">
+            <span class="final-badge">🎂</span>
+            <h1 class="final-happy">Happy Birthday</h1>
+            <div class="final-birthday">HAPPY BIRTHDAY</div>
+            <div class="final-name">Angela Hope</div>
+            <div class="final-age">🎉 18 &amp; Unstoppable 🎉</div>
+            <div class="final-message" id="finalMessage"></div>
+            <button class="btn btn-replay" id="btnReplay">💖 Replay the Adventure 💖</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Background
+            const bgHearts = document.getElementById('bgHearts');
+            const bgSparkles = document.getElementById('bgSparkles');
+            const heartEmojis = ['💖', '💗', '💕', '🩷', '💓', '🌸'];
+            const sparkleEmojis = ['✨', '⭐', '🌟', '💫', '🎀'];
+            for (let i = 0; i < 16; i++) {
+                const h = document.createElement('span');
+                h.className = 'bg-heart';
+                h.textContent = heartEmojis[i % heartEmojis.length];
+                h.style.left = Math.random() * 100 + '%';
+                h.style.fontSize = (14 + Math.random() * 20) + 'px';
+                h.style.animationDuration = (12 + Math.random() * 18) + 's';
+                h.style.animationDelay = Math.random() * 15 + 's';
+                bgHearts.appendChild(h);
+            }
+            for (let i = 0; i < 10; i++) {
+                const s = document.createElement('span');
+                s.className = 'bg-sparkle';
+                s.textContent = sparkleEmojis[i % sparkleEmojis.length];
+                s.style.left = Math.random() * 100 + '%';
+                s.style.fontSize = (8 + Math.random() * 12) + 'px';
+                s.style.animationDuration = (14 + Math.random() * 20) + 's';
+                s.style.animationDelay = Math.random() * 18 + 's';
+                bgSparkles.appendChild(s);
+            }
+
+            // Updated image URLs
+            const levels = [
+                {
+                    title: "The First Hello",
+                    hint: "Click the heart 5 times to fill it with love!",
+                    type: "multi-click",
+                    emoji: "💗",
+                    clicksRequired: 5,
+                    gift: "A Promise Bracelet",
+                    giftType: "image",
+                    giftUrl: "https://i.imgur.com/CatjVAF.jpeg",
+                    message: "Angela, from the very first moment we met, I knew something truly special was beginning. That first hello was the start of the most beautiful friendship I could ever have imagined. Thank you for walking into my life with your radiant smile and your endlessly kind heart. You have made every single day since that moment infinitely brighter, warmer, and more meaningful. I am so grateful that our paths crossed — some things in life are just meant to be, and our friendship is one of them. 💕"
+                },
+                {
+                    title: "Shared Smiles",
+                    hint: "Find the unique emoji among the grid! Look closely!",
+                    type: "find-unique",
+                    emoji: "😊",
+                    gridEmojis: ['😄', '😄', '😊', '😄', '😄', '😄', '😄', '😄', '😄', '😄', '😄', '😄', '😄', '😄', '😄', '😄'],
+                    gift: "A Memory Photo",
+                    giftType: "image",
+                    giftUrl: "https://i.imgur.com/LSud7v7.jpeg",
+                    message: "Do you remember all those times we laughed until our stomachs hurt? The inside jokes that nobody else understands, the silly faces, the tears of pure joy streaming down our cheeks? Those precious moments are some of my most treasured possessions in this life. Your laughter is genuinely one of my favorite sounds in the entire universe — it has the power to turn even the darkest day into something beautiful. Thank you for filling my life with so much uncontrollable, wonderful laughter. 😄"
+                },
+                {
+                    title: "Adventures Taken",
+                    hint: "Tap/click the compass to stop the needle pointing North! Tricky!",
+                    type: "compass",
+                    gift: "A Private Jet Adventure",
+                    giftType: "image",
+                    giftUrl: "https://i.imgur.com/XSDUUjg.jpeg",
+                    message: "Every single adventure with you is better than the last — and that's saying something, because they've all been amazing. Whether we're exploring brand new places or just getting adorably lost on purpose, you make every single journey feel magical. Thank you for being my favorite adventure partner, my co-explorer, and the person who makes me brave enough to try new things. The best adventures are always the ones we share together, and I promise you — the most incredible journeys are still ahead of us. 🗺️"
+                },
+                {
+                    title: "Midnight Conversations",
+                    hint: "Drag the sun down below the horizon to bring out the moon!",
+                    type: "sunset",
+                    gift: "A Soulful Playlist",
+                    giftType: "song",
+                    giftUrl: "assets/soulful-playlist-song.mp3",
+                    message: "The late nights, the whispered dreams, the conversations that stretched on until the first light of dawn — those moments with you are absolute pure gold. You are the person I can tell absolutely anything to, and knowing that you are always there to listen, to understand, and to not judge me means more than words could ever express. Your heart is one of the most beautiful things about you, Angela — it is deep, it is wise, and it is endlessly compassionate. Thank you for every single midnight talk. 🌙"
+                },
+                {
+                    title: "Through Every Storm",
+                    hint: "Watch the pattern of colors and repeat it back!",
+                    type: "simon",
+                    rounds: 3,
+                    gift: "A Best Friend Necklace",
+                    giftType: "image",
+                    giftUrl: "https://i.imgur.com/Rdtij5V.jpeg",
+                    message: "Life hasn't always been easy, but having you by my side has made every single storm so much more bearable. You are my rock, my shoulder to cry on, and my biggest cheerleader all wrapped into one amazing person. Thank you for never giving up on me, for always believing in me even when I didn't believe in myself, and for loving me unconditionally through every high and every low. I hope you know that I will always, always do the same for you. That's what best friends are for. 🛡️"
+                },
+                {
+                    title: "Dream Big",
+                    hint: "Unscramble the word to reveal the secret!",
+                    type: "word-scramble",
+                    word: "SUCCESS",
+                    gift: "A Success Card for You & Mayah Bianca",
+                    giftType: "image",
+                    giftUrl: "https://i.imgur.com/AeLaKsX.jpeg",
+                    message: "Angela, you are capable of absolutely incredible things. Your dreams are valid, your ambitions are beautiful, and your potential is absolutely limitless. Never, ever let anyone dim your magnificent light. I believe in you with my entire heart and soul, and I cannot wait to watch you achieve everything you have ever dreamed of and so much more. The world is waiting for someone exactly like you — someone with your kindness, your intelligence, and your unstoppable spirit. Dream big, my beautiful friend, because you were born to shine. ⭐"
+                },
+                {
+                    title: "The Little Moments",
+                    hint: "Solve the riddle to unlock the video!",
+                    type: "riddle",
+                    riddleAnswer: "echo",
+                    gift: "A Funny Donkey Video",
+                    giftType: "video",
+                    giftUrl: "assets/funny-donkey-video.mp4",
+                    message: "It's always the little things, isn't it? The random texts that arrive at exactly the right moment, the surprise visits, the shared snacks, the knowing looks from across the room. Those small, beautiful moments with you are what truly make life so extraordinarily wonderful. Thank you for filling my days with so many tiny, perfect joys — each one is like a little piece of magic that I will treasure forever. You have a gift for making the ordinary feel extraordinary. ✨"
+                },
+                {
+                    title: "Growing Together",
+                    hint: "Click the flower to water it until it blooms!",
+                    type: "water-flower",
+                    waterNeeded: 8,
+                    gift: "A Beautiful Plant",
+                    giftType: "image",
+                    giftUrl: "https://i.imgur.com/SqeYIvU.jpeg",
+                    message: "Like a flower reaching for the sun, you have grown into the most remarkable, beautiful person. Watching you bloom over the years has been one of the greatest privileges of my entire life. Thank you for growing with me, for challenging me to be better, for being endlessly patient with me, and for showing me what it truly means to blossom into your best self. Here's to many more years of growing together, learning together, and becoming even more amazing versions of ourselves — side by side. 🌸"
+                },
+                {
+                    title: "A Taste of Luxury",
+                    hint: "Hit the golden zone to win the gourmet feast!",
+                    type: "timing",
+                    attempts: 3,
+                    giftWin: "Luxurious Cuisine",
+                    giftLose: "A Burnt Mess",
+                    giftUrlWin: "https://i.imgur.com/FvvUc5B.jpeg",
+                    giftUrlLose: "https://i.imgur.com/baVgro2.jpeg",
+                    message: "The future holds so much for us — new cities to explore, new memories to create, new dreams to chase, and new adventures to embark upon. I promise to be by your side through all of it, no matter what life brings our way. We will face everything together, with the same love and laughter that has carried us this far. The adventure is truly just beginning, Angela, and I couldn't be more excited to see where life takes us. The best chapters of our story are still waiting to be written. 🚀"
+                },
+                {
+                    title: "Eighteen & Unstoppable",
+                    hint: "The FINAL CHALLENGE! Watch and repeat the longest pattern!",
+                    type: "simon-hard",
+                    rounds: 4,
+                    gift: "A Slideshow of Memories + Birthday Song",
+                    giftType: "slideshow",
+                    message: "Eighteen beautiful years of you being in this world, and I feel so incredibly lucky to have been part of your journey. You are kind, brilliant, beautiful inside and out, and you deserve every single happiness that life has to offer. Happy 18th birthday, Angela Hope — welcome to adulthood! You are going to absolutely crush it. I love you more than words can say, best friend. Here's to a lifetime of love, laughter, and the most amazing friendship anyone could ever dream of. 🎂💕"
+                }
+            ];
+
+            // Slideshow images (direct URLs only)
+            const slideshowImages = [
+                "https://i.imgur.com/CatjVAF.jpeg",
+                "https://i.imgur.com/LSud7v7.jpeg",
+                "https://i.imgur.com/XSDUUjg.jpeg",
+                "https://i.imgur.com/AeLaKsX.jpeg",
+                "https://i.imgur.com/SqeYIvU.jpeg",
+                "https://i.imgur.com/baVgro2.jpeg"
+            ];
+
+            // State variables
+            let currentLevel = 0;
+            let clickCount = 0;
+            let isComplete = false;
+            let gameStarted = false;
+            let audioPlayers = [];
+            let simonSequence = [];
+            let simonPlayerIndex = 0;
+            let simonPlaying = false;
+            let timingInterval = null;
+            let timingIndicatorPos = 0;
+            let timingDirection = 1;
+            let timingAttempts = 0;
+            let compassAngle = 0;
+            let compassSpinning = false;
+            let compassRAF = null;
+            let compassSpeed = 2;
+            let sunDragging = false;
+            let slideshowInterval = null;
+            let startBirthdayPlayer = null; // visible floating player for birthday song
+
+            // DOM elements
+            const landingScreen = document.getElementById('landing-screen');
+            const gameScreen = document.getElementById('game-screen');
+            const finalScreen = document.getElementById('final-screen');
+            const levelNumber = document.getElementById('levelNumber');
+            const levelTitle = document.getElementById('levelTitle');
+            const levelHint = document.getElementById('levelHint');
+            const interactiveArea = document.getElementById('interactiveArea');
+            const messageArea = document.getElementById('messageArea');
+            const messageText = document.getElementById('messageText');
+            const giftReveal = document.getElementById('giftReveal');
+            const giftName = document.getElementById('giftName');
+            const giftContent = document.getElementById('giftContent');
+            const nextBtnContainer = document.getElementById('nextBtnContainer');
+            const progressBar = document.getElementById('progressBar');
+            const progressLabel = document.getElementById('progressLabel');
+            const btnStart = document.getElementById('btnStart');
+            const btnNext = document.getElementById('btnNext');
+            const btnReplay = document.getElementById('btnReplay');
+
+            // Attach event listeners
+            btnStart.addEventListener('click', startGame);
+            btnNext.addEventListener('click', nextLevel);
+            btnReplay.addEventListener('click', restartGame);
+
+            // Helper: create a visible floating audio player for the birthday song (local file)
+            function createFloatingPlayer(src, loop) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'floating-player';
+                const audio = document.createElement('audio');
+                audio.src = src;
+                audio.autoplay = true;
+                audio.loop = !!loop;
+                audio.controls = true;
+                wrapper.appendChild(audio);
+                document.body.appendChild(wrapper);
+                audioPlayers.push(wrapper);
+                return wrapper;
+            }
+
+            function playBirthdaySong(loop) {
+                const src = "assets/happy-birthday-song.mp3";
+                return createFloatingPlayer(src, loop);
+            }
+
+            function addFallbackLink(url, text = "Open in new tab") {
+                const link = document.createElement('a');
+                link.href = url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'gift-fallback-link';
+                link.textContent = text;
+                return link;
+            }
+
+            function startGame() {
+                landingScreen.style.display = 'none';
+                gameScreen.style.display = 'block';
+                finalScreen.style.display = 'none';
+                currentLevel = 0;
+                clickCount = 0;
+                isComplete = false;
+                gameStarted = true;
+                // Play birthday song at start (visible player), stops when Level 1 completes
+                startBirthdayPlayer = playBirthdaySong(false);
+                confetti({ particleCount: 40, spread: 70, origin: { y: 0.7 }, colors: ['#FF69B4', '#FFB6C1', '#FFD700', '#FF8FAB', '#FFF0F5'] });
+                loadLevel(0);
+            }
+
+            function loadLevel(index) {
+                if (index >= levels.length) { showFinale(); return; }
+                currentLevel = index;
+                clickCount = 0;
+                isComplete = false;
+                const lvl = levels[index];
+                levelNumber.textContent = 'Level ' + (index + 1);
+                levelTitle.textContent = lvl.title;
+                levelHint.textContent = lvl.hint;
+                progressBar.style.width = ((index) / levels.length * 100) + '%';
+                progressLabel.textContent = 'Level ' + (index + 1) + '/10';
+                messageArea.classList.remove('visible');
+                messageArea.style.display = 'none';
+                giftReveal.classList.remove('visible');
+                giftReveal.style.display = 'none';
+                giftContent.innerHTML = '';
+                nextBtnContainer.classList.remove('visible');
+                nextBtnContainer.style.display = 'none';
+                interactiveArea.innerHTML = '';
+                if (slideshowInterval) { clearInterval(slideshowInterval); slideshowInterval = null; }
+                setupLevel(lvl);
+            }
+
+            function setupLevel(lvl) {
+                switch (lvl.type) {
+                    case 'multi-click': setupMultiClick(lvl); break;
+                    case 'find-unique': setupFindUnique(lvl); break;
+                    case 'compass': setupCompass(lvl); break;
+                    case 'sunset': setupSunset(lvl); break;
+                    case 'simon': setupSimon(lvl, false); break;
+                    case 'simon-hard': setupSimon(lvl, true); break;
+                    case 'word-scramble': setupWordScramble(lvl); break;
+                    case 'riddle': setupRiddle(lvl); break;
+                    case 'water-flower': setupWaterFlower(lvl); break;
+                    case 'timing': setupTiming(lvl); break;
+                }
+            }
+
+            function setupMultiClick(lvl) {
+                const emojiEl = document.createElement('span');
+                emojiEl.className = 'interactive-emoji';
+                emojiEl.textContent = lvl.emoji;
+                emojiEl.setAttribute('role', 'button');
+                emojiEl.setAttribute('aria-label', 'Clickable');
+                emojiEl.addEventListener('click', () => {
+                    if (isComplete) return;
+                    clickCount++;
+                    const counter = document.getElementById('clickCounter');
+                    if (counter) counter.textContent = clickCount + ' / ' + lvl.clicksRequired + ' clicks';
+                    emojiEl.style.transform = 'scale(' + (1 + clickCount * 0.1) + ')';
+                    setTimeout(() => { emojiEl.style.transform = ''; }, 200);
+                    confetti({ particleCount: 5, spread: 35, origin: { y: 0.6 }, colors: ['#FFB6C1', '#FF69B4', '#FFD700'], disableForReducedMotion: true });
+                    if (clickCount >= lvl.clicksRequired) completeLevel(lvl);
+                });
+                interactiveArea.appendChild(emojiEl);
+                const counter = document.createElement('span');
+                counter.className = 'click-counter';
+                counter.id = 'clickCounter';
+                counter.textContent = '0 / ' + lvl.clicksRequired + ' clicks';
+                interactiveArea.appendChild(counter);
+            }
+
+            function setupFindUnique(lvl) {
+                const grid = document.createElement('div');
+                grid.className = 'emoji-grid';
+                lvl.gridEmojis.forEach((emoji) => {
+                    const cell = document.createElement('span');
+                    cell.className = 'grid-emoji';
+                    cell.textContent = emoji;
+                    cell.setAttribute('role', 'button');
+                    cell.addEventListener('click', function() {
+                        if (isComplete) return;
+                        if (emoji === lvl.emoji) {
+                            this.style.background = 'rgba(255,215,0,0.5)';
+                            this.style.borderColor = '#FFD700';
+                            this.style.transform = 'scale(1.2)';
+                            confetti({ particleCount: 20, spread: 50, origin: { y: 0.6 }, colors: ['#FFB6C1', '#FF69B4', '#FFD700'] });
+                            setTimeout(() => completeLevel(lvl), 500);
+                        } else {
+                            this.style.transform = 'scale(0.85)';
+                            this.style.borderColor = '#FF6B6B';
+                            this.style.background = 'rgba(255,100,100,0.2)';
+                            setTimeout(() => { this.style.transform = ''; this.style.borderColor = 'transparent'; this.style.background = 'rgba(255,228,236,0.7)'; }, 400);
+                        }
+                    });
+                    grid.appendChild(cell);
+                });
+                interactiveArea.appendChild(grid);
+            }
+
+            function setupCompass(lvl) {
+                const container = document.createElement('div');
+                container.className = 'compass-container';
+                container.innerHTML = `
+                    <div class="compass-north">N</div>
+                    <div class="compass-needle" id="compassNeedle"></div>
+                    <div class="compass-center-dot"></div>
+                `;
+                interactiveArea.appendChild(container);
+                const needle = document.getElementById('compassNeedle');
+                compassAngle = 0;
+                compassSpinning = true;
+                compassSpeed = 1.5 + Math.random() * 1.5;
+                let lastTime = performance.now();
+                function animateCompass(now) {
+                    if (!compassSpinning) return;
+                    const dt = (now - lastTime) / 16;
+                    lastTime = now;
+                    compassAngle += compassSpeed * dt;
+                    needle.style.transform = 'translate(-50%,-100%) rotate(' + compassAngle + 'deg)';
+                    compassRAF = requestAnimationFrame(animateCompass);
+                }
+                compassRAF = requestAnimationFrame(animateCompass);
+                container.addEventListener('click', () => {
+                    if (isComplete) return;
+                    compassSpinning = false;
+                    cancelAnimationFrame(compassRAF);
+                    const normalized = ((compassAngle % 360) + 360) % 360;
+                    const tolerance = 18;
+                    const diff = Math.abs(normalized - 0);
+                    if (diff < tolerance || diff > 360 - tolerance) {
+                        needle.style.background = 'linear-gradient(to top, #4CAF50, #8BC34A)';
+                        confetti({ particleCount: 30, spread: 60, origin: { y: 0.5 }, colors: ['#4CAF50', '#FF69B4', '#FFD700'] });
+                        setTimeout(() => completeLevel(lvl), 400);
+                    } else {
+                        needle.style.background = 'linear-gradient(to top, #ff3e9a, #ff69b4)';
+                        compassSpeed = Math.min(compassSpeed + 0.8, 5);
+                        compassSpinning = true;
+                        lastTime = performance.now();
+                        compassRAF = requestAnimationFrame(animateCompass);
+                        confetti({ particleCount: 3, spread: 30, origin: { y: 0.5 }, colors: ['#FF6B6B'] });
+                    }
+                });
+            }
+
+            function setupSunset(lvl) {
+                const container = document.createElement('div');
+                container.className = 'sun-container';
+                container.innerHTML = `
+                    <div class="horizon-line"></div>
+                    <span class="sun-element" id="sunElement">🌞</span>
+                    <span class="moon-element" id="moonElement">🌙</span>
+                `;
+                interactiveArea.appendChild(container);
+                const sun = document.getElementById('sunElement');
+                const moon = document.getElementById('moonElement');
+                const sunContainer = container;
+                let sunY = 20;
+                const horizonY = container.offsetHeight * 0.55;
+                sun.style.top = sunY + 'px';
+
+                function updateSun(clientY) {
+                    if (isComplete) return;
+                    const rect = sunContainer.getBoundingClientRect();
+                    const newY = clientY - rect.top - 30;
+                    if (newY < 5) sunY = 5;
+                    else if (newY > rect.height - 45) sunY = rect.height - 45;
+                    else sunY = newY;
+                    sun.style.top = sunY + 'px';
+                    if (sunY > horizonY) {
+                        sun.style.opacity = '0';
+                        moon.style.opacity = '1';
+                        if (!isComplete) {
+                            confetti({ particleCount: 40, spread: 70, origin: { y: 0.5 }, colors: ['#FF69B4', '#FFD700', '#FFF0F5', '#FFB6C1'] });
+                            // Instead of hidden iframe, we could create a visible player, but we'll handle in completeLevel
+                            // For now, just mark to play in completeLevel
+                            setTimeout(() => completeLevel(lvl), 300);
+                        }
+                    }
+                }
+                const onPointerMove = (e) => {
+                    if (!sunDragging || isComplete) return;
+                    e.preventDefault();
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    updateSun(clientY);
+                };
+                const onPointerUp = () => { sunDragging = false; sun.style.cursor = 'grab'; };
+
+                sun.addEventListener('pointerdown', (e) => {
+                    if (isComplete) return;
+                    sunDragging = true;
+                    sun.style.cursor = 'grabbing';
+                    sun.setPointerCapture(e.pointerId);
+                    updateSun(e.clientY);
+                });
+                sun.addEventListener('pointermove', onPointerMove);
+                sun.addEventListener('pointerup', onPointerUp);
+                sun.addEventListener('pointercancel', onPointerUp);
+
+                sun.addEventListener('touchstart', (e) => {
+                    if (isComplete) return;
+                    sunDragging = true;
+                    updateSun(e.touches[0].clientY);
+                    e.preventDefault();
+                }, { passive: false });
+                sun.addEventListener('touchmove', onPointerMove, { passive: false });
+                sun.addEventListener('touchend', onPointerUp);
+            }
+
+            function setupSimon(lvl, isHard) {
+                const colors = isHard ? ['#FF69B4', '#FF8FAB', '#FF3E9A', '#E91E8C', '#C71585', '#FFB6C1'] : ['#FF69B4', '#FF8FAB', '#FF3E9A', '#E91E8C'];
+                const emojis = isHard ? ['💗', '🌸', '💕', '🩷', '💖', '🎀'] : ['💗', '🌸', '💕', '🩷'];
+                const container = document.createElement('div');
+                container.className = 'simon-container';
+                interactiveArea.appendChild(container);
+                const status = document.createElement('span');
+                status.className = 'simon-status';
+                status.id = 'simonStatus';
+                status.textContent = 'Watch the pattern...';
+                interactiveArea.appendChild(status);
+
+                const buttons = [];
+                const btnCount = isHard ? 6 : 4;
+                for (let i = 0; i < btnCount; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'simon-btn';
+                    btn.style.background = colors[i];
+                    btn.textContent = emojis[i];
+                    btn.setAttribute('role', 'button');
+                    btn.dataset.index = i;
+                    btn.addEventListener('click', () => handleSimonClick(i, lvl, isHard));
+                    container.appendChild(btn);
+                    buttons.push(btn);
+                }
+                simonSequence = [];
+                simonPlayerIndex = 0;
+                simonPlaying = false;
+                let round = 0;
+                const maxRounds = lvl.rounds;
+
+                function startRound() {
+                    if (round >= maxRounds) {
+                        confetti({ particleCount: 50, spread: 80, origin: { y: 0.5 }, colors: ['#FF69B4', '#FFD700', '#FFB6C1'] });
+                        setTimeout(() => completeLevel(lvl), 400);
+                        return;
+                    }
+                    round++;
+                    simonSequence.push(Math.floor(Math.random() * btnCount));
+                    simonPlayerIndex = 0;
+                    simonPlaying = true;
+                    status.textContent = 'Round ' + round + '/' + maxRounds + ' — Watch!';
+                    let i = 0;
+                    function showNext() {
+                        if (i >= simonSequence.length) {
+                            simonPlaying = false;
+                            status.textContent = 'Your turn! Repeat the pattern.';
+                            return;
+                        }
+                        const idx = simonSequence[i];
+                        buttons[idx].classList.add('active');
+                        setTimeout(() => {
+                            buttons[idx].classList.remove('active');
+                            i++;
+                            setTimeout(showNext, 250);
+                        }, 500);
+                    }
+                    setTimeout(showNext, 500);
+                }
+                setTimeout(startRound, 600);
+
+                function handleSimonClick(idx, lvl, isHard) {
+                    if (simonPlaying || isComplete) return;
+                    buttons[idx].classList.add('active');
+                    setTimeout(() => buttons[idx].classList.remove('active'), 200);
+                    if (idx === simonSequence[simonPlayerIndex]) {
+                        simonPlayerIndex++;
+                        if (simonPlayerIndex >= simonSequence.length) {
+                            status.textContent = 'Correct! Next round...';
+                            setTimeout(() => startRound(), 800);
+                        }
+                    } else {
+                        status.textContent = 'Oops! Try again from the start.';
+                        simonPlayerIndex = 0;
+                        simonSequence = [];
+                        round = 0;
+                        setTimeout(() => startRound(), 800);
+                    }
+                }
+                window.handleSimonClick = handleSimonClick;
+                window.simonButtons = buttons;
+            }
+
+            function handleSimonClick(idx, lvl, isHard) {
+                if (window.handleSimonClick) window.handleSimonClick(idx, lvl, isHard);
+            }
+
+            function setupWordScramble(lvl) {
+                const scrambled = lvl.word.split('').sort(() => Math.random() - 0.5).join('');
+                const lettersDiv = document.createElement('div');
+                lettersDiv.className = 'scrambled-letters';
+                lettersDiv.textContent = scrambled;
+                interactiveArea.appendChild(lettersDiv);
+                const input = document.createElement('input');
+                input.className = 'word-scramble-input';
+                input.type = 'text';
+                input.placeholder = 'Type the word...';
+                input.autocomplete = 'off';
+                input.autocorrect = 'off';
+                input.autocapitalize = 'off';
+                input.spellcheck = false;
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'timing-btn';
+                checkBtn.textContent = 'Check!';
+                checkBtn.style.marginTop = '10px';
+                const checkAnswer = () => {
+                    if (isComplete) return;
+                    if (input.value.trim().toUpperCase() === lvl.word) {
+                        confetti({ particleCount: 30, spread: 60, origin: { y: 0.5 }, colors: ['#FF69B4', '#FFD700', '#FFB6C1'] });
+                        completeLevel(lvl);
+                    } else {
+                        input.style.borderColor = '#FF6B6B';
+                        input.style.background = 'rgba(255,100,100,0.1)';
+                        setTimeout(() => { input.style.borderColor = ''; input.style.background = ''; }, 500);
+                    }
+                };
+                checkBtn.addEventListener('click', checkAnswer);
+                input.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAnswer(); });
+                interactiveArea.appendChild(input);
+                interactiveArea.appendChild(checkBtn);
+            }
+
+            function setupRiddle(lvl) {
+                const riddleText = document.createElement('p');
+                riddleText.style.cssText = 'font-size:0.9rem;color:var(--text-medium);margin-bottom:10px;font-style:italic;letter-spacing:0.3px;';
+                riddleText.textContent = 'I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?';
+                interactiveArea.appendChild(riddleText);
+                const input = document.createElement('input');
+                input.className = 'word-scramble-input';
+                input.type = 'text';
+                input.placeholder = 'Your answer...';
+                input.autocomplete = 'off';
+                input.autocorrect = 'off';
+                input.autocapitalize = 'off';
+                input.spellcheck = false;
+                const checkBtn = document.createElement('button');
+                checkBtn.className = 'timing-btn';
+                checkBtn.textContent = 'Submit';
+                checkBtn.style.marginTop = '10px';
+                const checkAnswer = () => {
+                    if (isComplete) return;
+                    if (input.value.trim().toLowerCase() === lvl.riddleAnswer) {
+                        confetti({ particleCount: 30, spread: 60, origin: { y: 0.5 }, colors: ['#FF69B4', '#FFD700', '#FFB6C1'] });
+                        completeLevel(lvl);
+                    } else {
+                        input.style.borderColor = '#FF6B6B';
+                        setTimeout(() => { input.style.borderColor = ''; }, 500);
+                    }
+                };
+                checkBtn.addEventListener('click', checkAnswer);
+                input.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAnswer(); });
+                interactiveArea.appendChild(input);
+                interactiveArea.appendChild(checkBtn);
+            }
+
+            function setupWaterFlower(lvl) {
+                const flowerContainer = document.createElement('div');
+                flowerContainer.className = 'watering-container';
+                const flower = document.createElement('span');
+                flower.className = 'flower-emoji';
+                flower.textContent = '🥀';
+                flower.style.fontSize = '4rem';
+                flower.style.cursor = 'pointer';
+                const meterOuter = document.createElement('div');
+                meterOuter.className = 'water-meter-outer';
+                const meterInner = document.createElement('div');
+                meterInner.className = 'water-meter-inner';
+                meterInner.id = 'waterMeterInner';
+                meterOuter.appendChild(meterInner);
+                flowerContainer.appendChild(flower);
+                flowerContainer.appendChild(meterOuter);
+                interactiveArea.appendChild(flowerContainer);
+                let waterCount = 0;
+                function updateFlower() {
+                    const progress = waterCount / lvl.waterNeeded;
+                    meterInner.style.width = (progress * 100) + '%';
+                    if (progress >= 0.3) flower.textContent = '🌱';
+                    if (progress >= 0.6) flower.textContent = '🌿';
+                    if (progress >= 0.85) flower.textContent = '🌷';
+                    if (progress >= 1) flower.textContent = '🌸';
+                }
+                flower.addEventListener('click', () => {
+                    if (isComplete) return;
+                    waterCount++;
+                    updateFlower();
+                    confetti({ particleCount: 3, spread: 25, origin: { y: 0.6 }, colors: ['#87CEEB', '#4FC3F7', '#FF69B4'] });
+                    if (waterCount >= lvl.waterNeeded) {
+                        confetti({ particleCount: 40, spread: 70, origin: { y: 0.5 }, colors: ['#FF69B4', '#87CEEB', '#FFD700', '#FFB6C1'] });
+                        setTimeout(() => completeLevel(lvl), 400);
+                    }
+                });
+                updateFlower();
+            }
+
+            function setupTiming(lvl) {
+                const timingContainer = document.createElement('div');
+                timingContainer.className = 'timing-container';
+                const track = document.createElement('div');
+                track.className = 'timing-track';
+                const perfect = document.createElement('div');
+                perfect.className = 'timing-perfect';
+                const indicator = document.createElement('div');
+                indicator.className = 'timing-indicator';
+                indicator.id = 'timingIndicator';
+                track.appendChild(perfect);
+                track.appendChild(indicator);
+                timingContainer.appendChild(track);
+                const hitBtn = document.createElement('button');
+                hitBtn.className = 'timing-btn';
+                hitBtn.textContent = 'STOP!';
+                timingContainer.appendChild(hitBtn);
+                interactiveArea.appendChild(timingContainer);
+
+                timingAttempts = 0;
+                timingIndicatorPos = 0;
+                timingDirection = 1;
+                let timingActive = true;
+
+                function animateTiming() {
+                    if (!timingActive || isComplete) return;
+                    timingIndicatorPos += timingDirection * 3;
+                    if (timingIndicatorPos >= 100) { timingDirection = -1; timingIndicatorPos = 100; }
+                    if (timingIndicatorPos <= 0) { timingDirection = 1; timingIndicatorPos = 0; }
+                    indicator.style.left = timingIndicatorPos + '%';
+                    timingInterval = requestAnimationFrame(animateTiming);
+                }
+                timingInterval = requestAnimationFrame(animateTiming);
+
+                hitBtn.addEventListener('click', () => {
+                    if (isComplete || !timingActive) return;
+                    timingActive = false;
+                    cancelAnimationFrame(timingInterval);
+                    const perfectRange = [42, 58];
+                    if (timingIndicatorPos >= perfectRange[0] && timingIndicatorPos <= perfectRange[1]) {
+                        confetti({ particleCount: 50, spread: 80, origin: { y: 0.5 }, colors: ['#FFD700', '#FF69B4', '#FFB6C1', '#FFEAA7'] });
+                        lvl.giftType = 'image';
+                        lvl.giftUrl = lvl.giftUrlWin;
+                        lvl.gift = lvl.giftWin;
+                        setTimeout(() => completeLevel(lvl), 400);
+                    } else {
+                        timingAttempts++;
+                        if (timingAttempts >= lvl.attempts) {
+                            lvl.giftType = 'image';
+                            lvl.giftUrl = lvl.giftUrlLose;
+                            lvl.gift = lvl.giftLose;
+                            completeLevel(lvl);
+                        } else {
+                            timingIndicatorPos = Math.random() * 80 + 10;
+                            timingDirection = 1;
+                            timingActive = true;
+                            timingInterval = requestAnimationFrame(animateTiming);
+                            hitBtn.textContent = 'Try again! (' + (lvl.attempts - timingAttempts) + ' left)';
+                        }
+                    }
+                });
+            }
+
+            function completeLevel(lvl) {
+                if (isComplete) return;
+                isComplete = true;
+
+                // Stop birthday song after Level 1
+                if (currentLevel === 0 && startBirthdayPlayer) {
+                    const index = audioPlayers.indexOf(startBirthdayPlayer);
+                    if (index > -1) audioPlayers.splice(index, 1);
+                    startBirthdayPlayer.remove();
+                    startBirthdayPlayer = null;
+                }
+
+                messageArea.style.display = 'block';
+                messageArea.classList.add('visible');
+                messageText.textContent = lvl.message;
+                setTimeout(() => {
+                    giftReveal.style.display = 'block';
+                    giftReveal.classList.add('visible');
+                    giftName.textContent = '🎀 ' + lvl.gift + ' 🎀';
+                    if (lvl.giftType === 'image' && lvl.giftUrl) {
+                        const img = new Image();
+                        img.className = 'gift-image';
+                        img.alt = lvl.gift;
+                        img.src = lvl.giftUrl;
+                        img.onerror = function() {
+                            this.style.display = 'none';
+                            giftContent.innerHTML = '<p style="color:#C71585;font-weight:600;margin:10px;">📸 Image could not load. Here is the link:</p>';
+                            giftContent.appendChild(addFallbackLink(lvl.giftUrl, lvl.gift));
+                        };
+                        giftContent.appendChild(img);
+                    } else if (lvl.giftType === 'video' && lvl.giftUrl) {
+                        const vid = document.createElement('video');
+                        vid.className = 'gift-video';
+                        vid.src = lvl.giftUrl;
+                        vid.controls = true;
+                        vid.autoplay = true;
+                        vid.playsInline = true;
+                        vid.onerror = function() {
+                            this.style.display = 'none';
+                            giftContent.innerHTML = '<p style="color:#C71585;font-weight:600;margin:10px;">🎬 Video could not load. Make sure ' + lvl.giftUrl + ' is uploaded alongside this page.</p>';
+                        };
+                        giftContent.appendChild(vid);
+                    } else if (lvl.giftType === 'song' && lvl.giftUrl) {
+                        // Embed visible player for song in gift area (local audio file)
+                        const aud = document.createElement('audio');
+                        aud.className = 'gift-audio';
+                        aud.src = lvl.giftUrl;
+                        aud.controls = true;
+                        aud.autoplay = true;
+                        aud.onerror = function() {
+                            this.style.display = 'none';
+                            giftContent.innerHTML = '<p style="color:#C71585;font-weight:600;margin:10px;">🎵 Song could not load. Make sure ' + lvl.giftUrl + ' is uploaded alongside this page.</p>';
+                        };
+                        giftContent.appendChild(aud);
+                    } else if (lvl.giftType === 'slideshow') {
+                        giftContent.innerHTML = '<div class="slideshow-container" id="slideshowContainer"></div>';
+                        const slideshowContainer = document.getElementById('slideshowContainer');
+                        const imgEl = document.createElement('img');
+                        imgEl.className = 'slideshow-image';
+                        imgEl.alt = 'Memory slideshow';
+                        imgEl.src = slideshowImages[0];
+                        imgEl.onerror = function() {
+                            this.style.display = 'none';
+                            slideshowContainer.innerHTML = '<p style="color:#C71585;font-weight:600;">📸 Some images could not load.</p>';
+                        };
+                        slideshowContainer.appendChild(imgEl);
+                        let slideIndex = 0;
+                        slideshowInterval = setInterval(() => {
+                            slideIndex = (slideIndex + 1) % slideshowImages.length;
+                            imgEl.style.opacity = '0';
+                            setTimeout(() => {
+                                imgEl.src = slideshowImages[slideIndex];
+                                imgEl.style.opacity = '1';
+                            }, 400);
+                        }, 1800);
+                    }
+                    confetti({ particleCount: 60, spread: 80, origin: { y: 0.5 }, colors: ['#FF69B4', '#FFB6C1', '#FFD700', '#FF8FAB', '#FFF0F5', '#FFC0CB'] });
+                    setTimeout(() => {
+                        nextBtnContainer.style.display = 'block';
+                        nextBtnContainer.classList.add('visible');
+                    }, 600);
+                }, 800);
+                progressBar.style.width = ((currentLevel + 1) / levels.length * 100) + '%';
+            }
+
+            function nextLevel() {
+                if (!isComplete) return;
+                const next = currentLevel + 1;
+                if (next >= levels.length) showFinale();
+                else loadLevel(next);
+            }
+
+            function showFinale() {
+                gameScreen.style.display = 'none';
+                landingScreen.style.display = 'none';
+                finalScreen.style.display = 'block';
+                const finalMsg = document.getElementById('finalMessage');
+                finalMsg.innerHTML = '<strong>Angela Hope,</strong><br><br>You are one of the most incredible human beings I have ever had the privilege of knowing. Your kindness, your strength, your beautiful spirit, and your radiant heart make this world a better place every single day. I am so endlessly grateful to have you as my best friend.<br><br>As you step into 18, know that you are deeply loved, endlessly supported, and destined for extraordinary things. This new chapter of your life is going to be absolutely amazing, and I will be right here cheering you on every step of the way.<br><br><strong>Happy 18th Birthday, Angela! 🎂💖</strong><br><br>With all my love, forever and always.';
+                const duration = 6000;
+                const end = Date.now() + duration;
+                const colors = ['#FF69B4', '#FFB6C1', '#FFD700', '#FF8FAB', '#FFF0F5', '#FFC0CB', '#FF3E9A', '#FFEAA7', '#C71585', '#FFD1E3'];
+                (function frame() {
+                    confetti({ particleCount: 7, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors: colors, disableForReducedMotion: true });
+                    confetti({ particleCount: 7, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors: colors, disableForReducedMotion: true });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                })();
+                setTimeout(() => {
+                    confetti({ particleCount: 150, spread: 140, origin: { x: 0.5, y: 0.5 }, colors: colors, disableForReducedMotion: true });
+                }, 300);
+                releaseBalloons();
+                // Play birthday song again at finale, looping continuously until "Replay the Adventure" is clicked
+                startBirthdayPlayer = playBirthdaySong(true);
+            }
+
+            function releaseBalloons() {
+                const container = document.getElementById('balloonsContainer');
+                container.innerHTML = '';
+                const balloonEmojis = ['🎈', '🎈', '🎈', '🎀', '🎈', '🎈', '🎈', '🌸', '🎈', '🎈'];
+                for (let i = 0; i < 22; i++) {
+                    const b = document.createElement('span');
+                    b.className = 'balloon';
+                    b.textContent = balloonEmojis[i % balloonEmojis.length];
+                    b.style.left = (5 + Math.random() * 85) + '%';
+                    b.style.fontSize = (2.5 + Math.random() * 4) + 'rem';
+                    b.style.animationDuration = (5 + Math.random() * 6) + 's';
+                    b.style.animationDelay = (Math.random() * 4) + 's';
+                    container.appendChild(b);
+                }
+                setTimeout(() => { container.innerHTML = ''; }, 12000);
+            }
+
+            function restartGame() {
+                document.getElementById('balloonsContainer').innerHTML = '';
+                finalScreen.style.display = 'none';
+                gameScreen.style.display = 'none';
+                landingScreen.style.display = 'block';
+                currentLevel = 0;
+                clickCount = 0;
+                isComplete = false;
+                gameStarted = false;
+                progressBar.style.width = '0%';
+                progressLabel.textContent = 'Level 1/10';
+                audioPlayers.forEach(iframe => iframe.remove());
+                audioPlayers = [];
+                if (startBirthdayPlayer) { startBirthdayPlayer.remove(); startBirthdayPlayer = null; }
+                if (compassRAF) cancelAnimationFrame(compassRAF);
+                if (timingInterval) cancelAnimationFrame(timingInterval);
+                if (slideshowInterval) { clearInterval(slideshowInterval); slideshowInterval = null; }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' && nextBtnContainer.classList.contains('visible')) nextLevel();
+                if (e.key === 'Enter' && landingScreen.style.display !== 'none') startGame();
+            });
+
+            console.log('🎀 Angela Hope 18th Birthday Adventure loaded!');
+            console.log('💖 10 unique levels with increasing difficulty!');
+        })();
+    </script>
+</body>
+</html>
